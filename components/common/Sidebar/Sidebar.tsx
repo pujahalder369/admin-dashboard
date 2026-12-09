@@ -11,12 +11,13 @@ import {
   CommandShortcut,
 } from "../../ui/command";
 import {
+  CircleDollarSign,
   FileText,
   Folders,
   LayoutDashboard,
   Settings,
   ShoppingBag,
-  ShoppingCart,
+  User,
 } from "lucide-react";
 
 export default function Sidebar() {
@@ -47,14 +48,14 @@ export default function Sidebar() {
           <CommandSeparator className="bg-white mt-2" />
           <CommandGroup heading="Settings">
             <CommandItem className="hover:bg-white transition duration-300">
-              <ShoppingCart />
-              <span>Order</span>
-              <CommandShortcut>⌘O</CommandShortcut>
+              <User />
+              <span>Profile</span>
+              <CommandShortcut>⌘P</CommandShortcut>
             </CommandItem>
             <CommandItem className="hover:bg-white transition duration-300">
-              <ShoppingBag />
-              <span>Products</span>
-              <CommandShortcut>⌘P</CommandShortcut>
+              <CircleDollarSign />
+              <span>Billing</span>
+              <CommandShortcut>⌘B</CommandShortcut>
             </CommandItem>
             <CommandItem className="hover:bg-white transition duration-300">
               <Settings />

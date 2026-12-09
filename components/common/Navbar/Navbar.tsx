@@ -56,7 +56,7 @@ const Navbar = () => {
                 <User size={17} /> Profile
               </Link>
               <Link
-                href="/logout"
+                href="/login"
                 onClick={() => {
                   setIsOpen(false);
                   console.log("Logout clicked");
