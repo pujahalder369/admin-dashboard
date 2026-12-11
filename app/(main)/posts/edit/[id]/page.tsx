@@ -31,7 +31,7 @@ const PostEditPage = () => {
     const { name, value } = e.target;
     setPost((prev) => (prev ? { ...prev, [name]: value } : null));
   };
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: any) => {
     e.preventDefault();
     if (!post) return;
     const savedPosts = localStorage.getItem("posts");
@@ -77,7 +77,7 @@ const PostEditPage = () => {
             value={post.title}
             onChange={handleChange}
             required
-            className="w-full rounded-md border px-4 py-2 outline-none focus:border-blue-500"
+            className="w-full rounded-md px-4 py-2 outline-none focus:border-blue-500 border-2 border-gray-300"
           />
         </div>
         <div className="space-y-2">
@@ -88,7 +88,7 @@ const PostEditPage = () => {
             onChange={handleChange}
             required
             rows={5}
-            className="w-full resize-none rounded-md border px-4 py-2 outline-none focus:border-blue-500"
+            className="w-full resize-none rounded-md border-2 border-gray-300 px-4 py-2 outline-none focus:border-blue-500"
           />
         </div>
         <div className="space-y-2">
@@ -99,7 +99,7 @@ const PostEditPage = () => {
             value={post.author}
             onChange={handleChange}
             required
-            className="w-full rounded-md border px-4 py-2 outline-none focus:border-blue-500"
+            className="w-full rounded-md px-4 py-2 outline-none focus:border-blue-500 border-2 border-gray-300"
           />
         </div>
         <div className="space-y-2">
@@ -110,16 +110,16 @@ const PostEditPage = () => {
             value={post.date}
             onChange={handleChange}
             required
-            className="w-full rounded-md border px-4 py-2 outline-none focus:border-blue-500"
+            className="w-full rounded-md px-4 py-2 outline-none focus:border-blue-500 border-2 border-gray-300"
           />
         </div>
         <div className="w-full text-right">
           <button
-          type="submit"
-          className="rounded-md bg-blue-600 px-6 py-2 font-medium text-white transition hover:bg-blue-700 "
-        >
-          Update Post
-        </button>
+            type="submit"
+            className="rounded-md bg-blue-600 px-6 py-2 font-medium text-white transition hover:bg-blue-700 "
+          >
+            Update Post
+          </button>
         </div>
       </form>
     </div>

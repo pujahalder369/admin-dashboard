@@ -3,22 +3,37 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Eye, EyeOff, Lock, LockKeyhole, Mail } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { LoginFormData, loginSchema } from "@/components/schemas/loginSchema";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
 
 const LoginPage = () => {
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    console.log("Login form submitted");
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginFormData>({
+    resolver: yupResolver(loginSchema),
+  });
+  const onSubmit = async (data: LoginFormData) => {
+    console.log("Login Data-", data);
+    toast.success("Login Successful!", {
+      description: "Welcome back to Admin Dashboard.",
+    });
+    router.push("/");
   };
 
   return (
@@ -40,28 +55,28 @@ const LoginPage = () => {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
               <div className="relative">
-                <Mail className="absolute left-0 top-2.5 h-5 w-5 text-gray-400" />
+                <Mail className="absolute left-0 top-2.5 h-5 w-5 text-gray-600" />
                 <Input
-                  id="email"
-                  name="email"
                   type="email"
+                  {...register("email")}
                   placeholder="admin@example.com"
-                  className="pl-8 h-10 border-gray-500 focus:outline-none focus-visible:ring-0 border-0 border-b rounded-none"
-                  required
+                  className="pl-7 h-10 border-gray-500 focus:outline-none focus-visible:ring-0 border-0 border-b rounded-none"
                 />
+                {errors.email && (
+                  <p className="text-red-500 text-xs mt-1">
+                    {errors.email.message}
+                  </p>
+                )}
               </div>
               <div className="relative">
-                <LockKeyhole className="absolute left-0 top-2.5 h-5 w-5 text-gray-400" />
+                <LockKeyhole className="absolute left-0 top-2.5 h-5 w-5 text-gray-600" />
                 <Input
-                  id="password"
-                  name="password"
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter your password"
-                  className="pl-8 pr-10 h-10 border-gray-500 focus:outline-none focus-visible:ring-0 border-0 border-b rounded-none"
-                  required
-                  minLength={6}
+                  {...register("password")}
+                  className="pl-7 pr-10 h-10 border-gray-500 focus:outline-none focus-visible:ring-0 border-0 border-b rounded-none"
                 />
                 <button
                   type="button"
@@ -71,6 +86,11 @@ const LoginPage = () => {
                 >
                   {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                 </button>
+                {errors.password && (
+                  <p className="text-red-500 text-xs mt-1">
+                    {errors.password.message}
+                  </p>
+                )}
               </div>
               <div className="text-right">
                 <Link
@@ -82,9 +102,10 @@ const LoginPage = () => {
               </div>
               <Button
                 type="submit"
-                className="w-full bg-blue-500 text-white py-4.5 cursor-pointer hover:bg-blue-600 transition duration-300"
+                disabled={isSubmitting}
+                className="w-full bg-blue-600 text-white hover:bg-blue-700 py-4.5 cursor-pointer"
               >
-                Login
+                {isSubmitting ? "Logging in..." : "Login"}
               </Button>
             </form>
           </CardContent>

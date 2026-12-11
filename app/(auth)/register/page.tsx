@@ -3,24 +3,43 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Eye, EyeOff, User, Mail, LockKeyhole } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { useForm } from "react-hook-form";
+import {
+  RegisterFormData,
+  registerSchema,
+} from "@/components/schemas/registerSchema";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 const RegisterPage = () => {
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfPassword, setShowConfPassword] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    console.log("Register form submitted");
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<RegisterFormData>({
+    resolver: yupResolver(registerSchema),
+  });
+
+  const onSubmit = async (data: RegisterFormData) => {
+    console.log("Create Data-", data);
+    toast.success("Account Created Successfully!", {
+      description: "Your account has been created successfully.",
+    });
+    router.push("/login");
   };
 
   return (
@@ -41,37 +60,44 @@ const RegisterPage = () => {
               Create an Account
             </CardTitle>
           </CardHeader>
-
           <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div className="relative">
                 <User className="absolute left-0 top-3 h-5 w-5 text-gray-600" />
                 <Input
-                  id="name"
-                  name="name"
                   type="text"
+                  {...register("name")}
                   placeholder="Enter your name"
                   className="pl-8 h-10 border-gray-500 focus:outline-none focus-visible:ring-0 border-0 border-b rounded-none"
                   required
                 />
+                {errors.name && (
+                  <p className="text-red-500 text-xs mt-1">
+                    {errors.name.message}
+                  </p>
+                )}
               </div>
               <div className="relative">
                 <Mail className="absolute left-0 top-3 h-5 w-5 text-gray-600" />
                 <Input
-                  id="email"
-                  name="email"
                   type="email"
+                  {...register("email")}
                   placeholder="admin@example.com"
                   className="pl-8 h-10 border-gray-500 focus:outline-none focus-visible:ring-0 border-0 border-b rounded-none"
                   required
                 />
+                {errors.email && (
+                  <p className="text-red-500 text-xs mt-1">
+                    {errors.email.message}
+                  </p>
+                )}
               </div>
               <div className="relative">
                 <LockKeyhole className="absolute left-0 top-2.5 h-5 w-5 text-gray-600" />
                 <Input
                   id="password"
-                  name="password"
                   type={showPassword ? "text" : "password"}
+                  {...register("password")}
                   placeholder="Create a password"
                   className="pl-8 pr-10 h-10 border-gray-500 focus:outline-none focus-visible:ring-0 border-0 border-b rounded-none"
                   required
@@ -85,13 +111,18 @@ const RegisterPage = () => {
                 >
                   {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                 </button>
+                {errors.password && (
+                  <p className="text-red-500 text-xs mt-1">
+                    {errors.password.message}
+                  </p>
+                )}
               </div>
               <div className="relative">
                 <LockKeyhole className="absolute left-0 top-2.5 h-5 w-5 text-gray-600" />
                 <Input
                   id="confirmPassword"
-                  name="confirmPassword"
-                  type="password"
+                  {...register("confPassword")}
+                  type={showConfPassword ? "text" : "password"}
                   placeholder="Confirm your password"
                   className="pl-8 pr-10 h-10 border-gray-500 focus:outline-none focus-visible:ring-0 border-0 border-b rounded-none"
                   required
@@ -99,20 +130,29 @@ const RegisterPage = () => {
                 />
                 <button
                   type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
+                  onClick={() => setShowConfPassword((prev) => !prev)}
                   className="absolute right-3 top-2.5 text-gray-500"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label={
+                    showConfPassword ? "Hide password" : "Show password"
+                  }
                 >
-                  {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                  {showConfPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                 </button>
+                {errors.confPassword && (
+                  <p className="text-red-500 text-xs mt-1">
+                    {errors.confPassword.message}
+                  </p>
+                )}
               </div>
-
-              <Button type="submit" className="w-full bg-blue-500 text-white py-4.5 cursor-pointer hover:bg-blue-600 transition duration-300 mt-3">
-                Create Account
+              <Button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full bg-blue-600 text-white hover:bg-blue-700 py-5 cursor-pointer mt-3"
+              >
+                {isSubmitting ? "Creating Account..." : " Create Account"}
               </Button>
             </form>
           </CardContent>
-
           <CardFooter className="justify-center border-0 pt-0 pb-6">
             <p className="text-sm text-gray-500">
               Already have an account?{" "}

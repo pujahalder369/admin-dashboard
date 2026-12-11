@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import {
     Pagination,
     PaginationContent,
@@ -9,7 +8,7 @@ import {
     PaginationLink,
     PaginationNext,
     PaginationPrevious,
-} from "../ui/pagination";
+} from "../../ui/pagination";
 
 type PostPaginationProps = {
     currentPage: number;

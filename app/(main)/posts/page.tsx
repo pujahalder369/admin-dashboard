@@ -1,15 +1,15 @@
 "use client";
 import BackButton from "@/components/common/BackButton/BackButton";
 import { postData } from "@/components/data/PostData";
-import PostPagination from "@/components/posts/PostPagination";
-import PostsTable from "@/components/posts/PostsTable";
+import PostPagination from "@/components/pages/posts/PostPagination";
+import PostsTable from "@/components/pages/posts/PostsTable";
 import { PostType } from "@/components/Type/type";
 import { useEffect, useState } from "react";
 
 const PostsPage = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [posts, setPosts] = useState<PostType[]>([]);
-  const postsPerPage = 5;
+  const postsPerPage = 8;
   useEffect(() => {
     const savedPosts = localStorage.getItem("posts");
     if (savedPosts) {

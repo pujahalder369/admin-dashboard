@@ -3,7 +3,7 @@ import DashboardCards from "@/components/dashboard/dashboardCards/DashboardCards
 import GraphChart from "@/components/dashboard/graphChart/GraphChart";
 import { dashboardData } from "@/components/data/DashboardData";
 import { postData } from "@/components/data/PostData";
-import PostsTable from "@/components/posts/PostsTable";
+import PostsTable from "@/components/pages/posts/PostsTable";
 import { PostType } from "@/components/Type/type";
 import { useEffect, useState } from "react";
 

@@ -72,7 +72,7 @@ function CommandInput({
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
     <div data-slot="command-input-wrapper" className="p-1">
-      <InputGroup className="h-8! rounded-lg! bg-input/30 shadow-none! *:data-[slot=input-group-addon]:pl-2! bg-white">
+      <InputGroup className="h-8! rounded-lg! bg-input/30 shadow-none! *:data-[slot=input-group-addon]:pl-2! bg-white py-5">
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(
@@ -82,7 +82,7 @@ function CommandInput({
           {...props}
         />
         <InputGroupAddon>
-          <SearchIcon className="size-4 shrink-0 opacity-50" />
+          <SearchIcon className="size-5 shrink-0 opacity-50" color="black" />
         </InputGroupAddon>
       </InputGroup>
     </div>

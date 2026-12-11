@@ -62,3 +62,25 @@ export const chartData: ChartType[] = [
     Amount: 3200,
   },
 ];
+
+export const monthlyOrders = [
+  { month: "Jan", orders: 120 },
+  { month: "Feb", orders: 180 },
+  { month: "Mar", orders: 150 },
+  { month: "Apr", orders: 220 },
+  { month: "May", orders: 190 },
+  { month: "Jun", orders: 280 },
+  { month: "Jul", orders: 250 },
+  { month: "Aug", orders: 320 },
+  { month: "Sep", orders: 290 },
+  { month: "Oct", orders: 380 },
+  { month: "Nov", orders: 350 },
+  { month: "Dec", orders: 450 },
+];
+
+export const trafficData = [
+  { name: "Direct", value: 400 },
+  { name: "Social Media", value: 300 },
+  { name: "Search Engine", value: 500 },
+  { name: "Referral", value: 200 },
+];
