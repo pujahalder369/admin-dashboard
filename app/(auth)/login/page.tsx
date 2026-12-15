@@ -28,12 +28,17 @@ const LoginPage = () => {
   } = useForm<LoginFormData>({
     resolver: yupResolver(loginSchema),
   });
+
   const onSubmit = async (data: LoginFormData) => {
-    console.log("Login Data-", data);
-    toast.success("Login Successful!", {
-      description: "Welcome back to Admin Dashboard.",
-    });
-    router.push("/");
+    if (data.email && data.password ) {
+      localStorage.setItem("adminLoggedIn", "true");
+      toast.success("Login Successful!", {
+        description: "Welcome back to Admin Dashboard.",
+      });
+      router.replace("/");
+    } else {
+      toast.error("Invalid email or password!");
+    }
   };
 
   return (

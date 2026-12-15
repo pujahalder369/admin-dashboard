@@ -35,11 +35,17 @@ const RegisterPage = () => {
   });
 
   const onSubmit = async (data: RegisterFormData) => {
-    console.log("Create Data-", data);
-    toast.success("Account Created Successfully!", {
-      description: "Your account has been created successfully.",
-    });
-    router.push("/login");
+    if (data.email && data.password && data.name) {
+      localStorage.setItem("adminLoggedIn", "true");
+      toast.success("Login Successful!", {
+        description: "Welcome back to Admin Dashboard.",
+      });
+      router.replace("/login");
+    } else {
+      toast.success("Account Created Successfully!", {
+        description: "Your account has been created successfully.",
+      });
+    }
   };
 
   return (
