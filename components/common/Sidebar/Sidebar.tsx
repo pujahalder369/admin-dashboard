@@ -11,11 +11,7 @@ import {
   CommandEmpty,
   CommandSeparator,
 } from "../../ui/command";
-import {
-  Settings,
-  HelpCircle,
-  ChevronRight,
-} from "lucide-react";
+import { Settings, HelpCircle, ChevronRight } from "lucide-react";
 import { menuData } from "./manuData";
 import { usePathname } from "next/navigation";
 
@@ -72,7 +68,7 @@ export default function Sidebar() {
                     >
                       <Link
                         href={item.href}
-                        className="flex w-full items-center gap-3 px-3 py-2.5 text-white"
+                        className="flex w-full items-center gap-3 pl-3 py-2.5 text-white"
                       >
                         <Icon size={18} />
                         <span className="text-sm font-medium">
@@ -93,7 +89,7 @@ export default function Sidebar() {
       </Command>
       <div className="border-t px-3 py-4">
         <Link
-          href="/settings"
+          href="#"
           className={`mb-2 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm ${
             pathname.startsWith("/settings")
               ? "bg-blue-600 text-white"
@@ -104,7 +100,7 @@ export default function Sidebar() {
           Settings
         </Link>
         <Link
-          href="/help"
+          href="#"
           className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-white hover:bg-white/30"
         >
           <HelpCircle size={18} />

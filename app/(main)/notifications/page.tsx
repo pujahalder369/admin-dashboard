@@ -135,6 +135,7 @@ export default function NotificationsPage() {
             variant="outline"
             onClick={markAllAsRead}
             disabled={unreadCount === 0}
+            className='cursor-pointer'
           >
             <CheckCheck size={16} className="mr-2" />
             Mark all as read
@@ -143,6 +144,7 @@ export default function NotificationsPage() {
             variant="destructive"
             onClick={clearAll}
             disabled={totalCount === 0}
+            className='cursor-pointer'
           >
             <Trash2 size={16} />
             Clear all

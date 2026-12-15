@@ -1,4 +1,5 @@
 "use client";
+
 import BackButton from "@/components/common/BackButton/BackButton";
 import { postData } from "@/components/data/PostData";
 import PostPagination from "@/components/pages/posts/PostPagination";
