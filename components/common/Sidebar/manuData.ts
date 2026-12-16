@@ -20,8 +20,8 @@ export const menuData = [
     heading: "MANAGEMENT",
     items: [
       { title: "Posts", href: "/posts", icon: FileText },
-      { title: "Categories", href: "#", icon: Folders },
-      { title: "Calendar", href: "#", icon: CalendarDays },
+      { title: "Categories", href: "#categories", icon: Folders },
+      { title: "Calendar", href: "#calendar", icon: CalendarDays },
       { title: "Profile", href: "/profile", icon: User },
     ],
   },

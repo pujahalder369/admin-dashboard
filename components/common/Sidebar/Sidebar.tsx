@@ -89,7 +89,7 @@ export default function Sidebar() {
       </Command>
       <div className="border-t px-3 py-4">
         <Link
-          href="#"
+          href="#settings"
           className={`mb-2 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm ${
             pathname.startsWith("/settings")
               ? "bg-blue-600 text-white"
@@ -100,7 +100,7 @@ export default function Sidebar() {
           Settings
         </Link>
         <Link
-          href="#"
+          href="#help&support"
           className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-white hover:bg-white/30"
         >
           <HelpCircle size={18} />
